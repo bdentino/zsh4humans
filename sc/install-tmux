@@ -8,19 +8,20 @@ if [ -n "${ZSH_VERSION:-}" ]; then
   emulate sh -o err_exit -o no_unset
 fi
 
-readonly url_base=https://github.com/romkatv/tmux-bin/releases/download/v3.1.0
+readonly url_base=https://github.com/bdentino/tmux-bin/releases/download/v3.1.1
 
 readonly archives='
 ---------------------
-file:tmux-darwin-arm64.tar.gz;  md5:2e312f7555a6395f1d81bfa3b083d710; sha256:134a9afc1184269810af9feae41fdc19bad7d5e0ce90ee7376a22946759d5cd7;
-file:tmux-darwin-x86_64.tar.gz; md5:1857c31a650ef7dada3940b3d45b95f1; sha256:a2f359975ac8b471713e82f91700b75049fed82930bf72678d74ea730dbc89e9;
-file:tmux-linux-aarch64.tar.gz; md5:de566f3edf53cd1a94555495618d99ff; sha256:a8d0b937e124d9bd8bb312c026fc55bfaec4d41fb0f729a52c50de5222d86594;
-file:tmux-linux-armv6l.tar.gz;  md5:417ce72afb8f2ff823e75429c9bf7065; sha256:9ddc576b39e35b9186936246bc6e632f2e691be27ea52372eee8bdaf2d51de90;
-file:tmux-linux-armv7l.tar.gz;  md5:6750b5cb7993c411d88904e6eeaa8c4c; sha256:9fd3918371c48a4795f22b600a646974a312621611a024792d296f69b26aa2af;
-file:tmux-linux-i386.tar.gz;    md5:3e8a9286e6f80c6e9abad5eaf1d85eea; sha256:b8f62934b3ea4817a32c915a98dcc415a762ff5169f9aa0ec367796f505fb6bb;
-file:tmux-linux-i586.tar.gz;    md5:7bced5f298d8c59c7638e22b1e1ae6ae; sha256:59b53cc3331c84eee46bd79b55b4289a8ac81853f53233e880bc057e45646620;
-file:tmux-linux-i686.tar.gz;    md5:2a411bd0737b00326509da8ba4cf26e0; sha256:520898915c5575da0f06abf89cc044f35f428828de2fa6956ce786fb53d983f7;
-file:tmux-linux-x86_64.tar.gz;  md5:6aa7a656836540efadaf4b45ac7312fe; sha256:2e16b79a6638c9b450eb7a807696ea21395761f2d9a7ee8036d1a396be3cf643;'
+file:tmux-darwin-arm64.tar.gz;  md5:4cebba78ff034da368ad1e5673401765; sha256:0741f3a963ea419986220e7bc8edef6c3cde9bcbc4119c400f796020c9169211;
+file:tmux-darwin-x86_64.tar.gz; md5:b8e0d15d866c8c9f2e429b31c2174ad4; sha256:6f20ccf24393578de0046d04a184eb22b144c00b17c4f34cfc00a7dc4cd1a033;
+file:tmux-linux-aarch64.tar.gz; md5:27fbbab111fdad213d15da7579d79381; sha256:982a5eae37acc71295ea43425da2b44bb987825615eecc202ec26a1077a1b4a9;
+file:tmux-linux-armv6l.tar.gz;  md5:8457ff83f5a128deb8dcf98e248f33fc; sha256:0ddbcfd3e70a5843b092949d70c6f5754d59659795a66d37c628494ef3f78553;
+file:tmux-linux-armv7l.tar.gz;  md5:1a186d2a5db43c48472e902606ee2771; sha256:90191c41243e3eebe92af695dc6a1e158a18a4a74056237f1d57e59a8d1193ac;
+file:tmux-linux-i386.tar.gz;    md5:5426c4ff179bab38279b849d28741101; sha256:88860e3925806a22946017e60cbbfd212969d9c48a42ac5b70c301521b5b29ac;
+file:tmux-linux-i586.tar.gz;    md5:f222a03af0673824fdaf3ab0de5f93c7; sha256:3d89966ffd23c6e725f4648024ff44f216685739423b53ed60a3fab46ad3f0fc;
+file:tmux-linux-i686.tar.gz;    md5:5dce34b738b71174543dd95d8d51fa81; sha256:4520db1943f44ef8a95ea104c424746c0ab194ab0ab6f24cb3d83f13057f3b81;
+file:tmux-linux-ppc64le.tar.gz; md5:15808bbb81071701d583ebeb303c68ff; sha256:7988cdb6a78bfcb453518c1b8e9b9e4387a45a5365e87671d7f9da4fc375cd70;
+file:tmux-linux-x86_64.tar.gz;  md5:404bd39ddf9f65041d028afa9bbf3ce4; sha256:0534dfa16c8fef51e0eece04e61752709dd41df7e3e9b321ec8a18800aeefb30;'
 
 readonly lf="
 "
@@ -53,7 +54,7 @@ If '-u URL' is specified, download the file and install as if with
 '-f FILE'.
 
 If neither '-f' nor '-u' is specified, download the appopriate file
-from https://github.com/romkatv/tmux-bin/releases and install as if
+from https://github.com/bdentino/tmux-bin/releases and install as if
 with '-f FILE'. If '-a <sha256|md5>' is specified at least once,
 abort installation if integrity of the downloaded package cannot
 be verified with at least one of the listed hashing algorithms.
@@ -372,7 +373,7 @@ if [ -z "$file" -a -z "$url" ]; then
   if [ -n "${archives##*file:$filename;*}" ]; then
     >&2 echo "${_R}error${_0}: there is no prebuilt binary for your architecture"
     >&2 echo
-    >&2 echo "See ${_U}https://github.com/romkatv/tmux-bin#compiling${_0} for building one."
+    >&2 echo "See ${_U}https://github.com/bdentino/tmux-bin#compiling${_0} for building one."
     exit 1
   fi
 
